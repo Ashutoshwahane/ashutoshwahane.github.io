@@ -319,3 +319,8 @@ noscript p{position:relative;z-index:2;text-align:center;margin:16px;color:var(-
 /* headings inside an article are section heads, not the view's large title */
 .view .prose h2{font:600 22px/28px var(--ui);letter-spacing:-.012em;margin:32px 0 10px;text-wrap:balance}
 .prose li,.foot,.summary{text-wrap:pretty}
+
+/* Safari: backdrop blur inside the 3D fold is very costly. The orb and pill sit on flat colour, so the
+   blur never showed; the fold copies drop it too. */
+.orb,.pill{-webkit-backdrop-filter:none;backdrop-filter:none}
+.clone *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

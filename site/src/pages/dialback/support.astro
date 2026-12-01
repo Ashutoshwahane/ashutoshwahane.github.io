@@ -7,7 +7,7 @@ import DialbackSupport from '../../components/views/DialbackSupport.astro';
 import { getEntry } from 'astro:content';
 const dialback = (await getEntry('work', 'dialback'))!;
 ---
-<Device title="Dialback support" description="Help for Dialback, the keypad-phone launcher for Android: contact, restoring Dialback Pro, switching back to your old launcher and uninstalling." section="builds">
+<Device title="DialBack support" description="Help for DialBack, the keypad-phone launcher for Android: contact, restoring DialBack Pro, switching back to your old launcher and uninstalling." section="builds">
   <View path="/work/dialback/" title={dialback.data.title} back={{ href: '/', label: 'Latest builds' }}><WorkDetail entry={dialback} /></View>
-  <View path="/dialback/support/" title="Support" back={{ href: '/work/dialback/', label: dialback.data.title }} docTitle="Dialback support · Ashutosh Wahane" top><DialbackSupport /></View>
+  <View path="/dialback/support/" title="Support" back={{ href: '/work/dialback/', label: dialback.data.title }} docTitle="DialBack support · Ashutosh Wahane" top><DialbackSupport /></View>
 </Device>

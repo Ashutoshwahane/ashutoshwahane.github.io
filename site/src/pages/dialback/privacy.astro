@@ -7,7 +7,7 @@ import DialbackPrivacy from '../../components/views/DialbackPrivacy.astro';
 import { getEntry } from 'astro:content';
 const dialback = (await getEntry('work', 'dialback'))!;
 ---
-<Device title="Dialback privacy policy" description="How Dialback, the keypad-phone launcher for Android, handles your data: what it collects, who it is shared with and your choices." section="builds">
+<Device title="DialBack privacy policy" description="How DialBack, the keypad-phone launcher for Android, handles your data: what it collects, who it is shared with and your choices." section="builds">
   <View path="/work/dialback/" title={dialback.data.title} back={{ href: '/', label: 'Latest builds' }}><WorkDetail entry={dialback} /></View>
-  <View path="/dialback/privacy/" title="Privacy policy" back={{ href: '/work/dialback/', label: dialback.data.title }} docTitle="Dialback privacy policy · Ashutosh Wahane" top><DialbackPrivacy /></View>
+  <View path="/dialback/privacy/" title="Privacy policy" back={{ href: '/work/dialback/', label: dialback.data.title }} docTitle="DialBack privacy policy · Ashutosh Wahane" top><DialbackPrivacy /></View>
 </Device>

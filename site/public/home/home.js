@@ -42,12 +42,38 @@
   const slow = 1; const reduced = () => mqRM.matches;
   let angle = 180, vel = 0, target = 180, raf = 0, open = false, dragging = false;
 
+  /* The fold animates two static copies of the inner screen. Building and decoding them on the tap made
+     Safari stall for over a second, so they are built ahead of time (idle, hover, focus) and only rebuilt
+     when the inner screen changed. */
+  let clonesDirty = true, folding = false, warmT = 0;
   function syncClones(){
-    const html = real.innerHTML.replace(/\sid="/g,' data-cid="');
-    cloneL.innerHTML = cloneR.innerHTML = html;
+    if (clonesDirty){
+      const html = real.innerHTML.replace(/\sid="/g,' data-cid="').replace(/\sloading="lazy"/g,'');
+      cloneL.innerHTML = cloneR.innerHTML = html;
+      clonesDirty = false;
+    }
     const src = real.querySelectorAll('[data-scroll]');
     [cloneL, cloneR].forEach(c => c.querySelectorAll('[data-scroll]').forEach((n,i)=>n.scrollTop = src[i] ? src[i].scrollTop : 0));
   }
+  function prewarm(){
+    if (folding || dragging) return;
+    syncClones();
+    [...real.querySelectorAll('img'), ...cloneL.querySelectorAll('img'), ...cloneR.querySelectorAll('img')].forEach(i => {
+      if (i.loading === 'lazy') i.loading = 'eager';
+      if (i.decode) i.decode().catch(() => {});
+    });
+  }
+  const idle = fn => (window.requestIdleCallback ? requestIdleCallback(fn, {timeout:1500}) : setTimeout(fn, 200));
+  const schedulePrewarm = () => { clearTimeout(warmT); warmT = setTimeout(() => idle(prewarm), 400); };
+  // live text (clock, weather) is updated in the copies directly by class, so it never needs a rebuild
+  const live_ = n => (n.nodeType === 1 ? n : n.parentElement)?.closest('.tnow,.wt,.wx,.tdiff');
+  new MutationObserver(list => {
+    if (list.every(m => live_(m.target))) return;
+    clonesDirty = true; if (!folding) schedulePrewarm();
+  }).observe(real, {subtree:true, childList:true, attributes:true, attributeFilter:['hidden','class','aria-current']});
+  addEventListener('load', () => idle(prewarm));
+  ['pointerenter','focus','touchstart'].forEach(t => [unfoldBtn, $('[data-unfold]')].forEach(b => b.addEventListener(t, prewarm, {passive:true})));
+
   function paint(){
     if (mqPhone.matches) return;
     const t = angle/180;
@@ -61,6 +87,7 @@
   const topHeading = () => (stack.length ? stack[stack.length-1].el.querySelector('h2') : real.querySelector('.panel:not([hidden]) h2'));
   function doFocus(){ if (pendingFocus === null) return; (pendingFocus ? topHeading() : unfoldBtn).focus({preventScroll:true}); pendingFocus = null; }
   function settle(){
+    if (angle === 0 || angle === 180) folding = false;
     dev.dataset.rest = angle === 0 ? 'open' : angle === 180 ? 'closed' : '';
     cap.textContent = angle === 0 ? (stack.length ? 'open · esc or swipe from the edge goes back' : 'open · esc or the pill folds it') : 'closed · drag the free edge to open';
     if (angle === 0 || angle === 180) doFocus();
@@ -93,7 +120,7 @@
       scrollTo({top:0, behavior: reduced() ? 'auto' : 'smooth'});
       return;
     }
-    syncClones(); dev.dataset.rest = '';
+    syncClones(); folding = true; dev.dataset.rest = '';
     target = v ? 0 : 180;
     if (reduced()){ angle = target; vel = 0; paint(); settle(); dev.animate([{opacity:0},{opacity:1}],{duration:150,easing:'ease-out'}); }
     else run();
@@ -115,7 +142,7 @@
     if (!dragging){
       if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return;
       dragging = true; cancelAnimationFrame(raf); dev.setPointerCapture(e.pointerId);
-      syncClones(); dev.dataset.rest = '';
+      syncClones(); folding = true; dev.dataset.rest = '';
     }
     const half = 488.5 * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--k')), now = performance.now();
     vx = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
@@ -354,7 +381,7 @@
     }
     cx.globalAlpha = 1;
   }
-  function loop(now){ if (!reduced() && !document.hidden && now - lastDraw > 40){ draw(now); lastDraw = now; } requestAnimationFrame(loop); }
+  function loop(now){ if (!folding && !reduced() && !document.hidden && now - lastDraw > 40){ draw(now); lastDraw = now; } requestAnimationFrame(loop); }
   addEventListener('resize', () => { size(); if (stack.length) layoutStack(); });
   addEventListener('load', () => setTimeout(() => { size(); requestAnimationFrame(loop); }, 1200));
 

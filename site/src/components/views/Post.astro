@@ -1,0 +1,18 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { formatDate, CATEGORIES, getWork } from '../../lib/site';
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const product = d.product ? (await getWork()).find((w) => w.id === d.product!.id) : undefined;
+---
+<p class="post-meta">{CATEGORIES[d.category]} · <time datetime={d.date.toISOString().slice(0, 10)}>{formatDate(d.date)}</time></p>
+<h2 tabindex="-1" class="t-long">{d.title}</h2>
+<article class="prose">
+  <p class="lede">{d.description}</p>
+  <Content />
+</article>
+{product && <div class="card group" style="margin-top:24px">
+  <a class="row" href={`/work/${product.id}/`} data-push><span class="chip" style="background:var(--a);color:var(--on-a)"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></span>{product.data.title}<span class="meta">{product.data.platformsShort}</span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+</div>}

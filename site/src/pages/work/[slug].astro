@@ -1,8 +1,8 @@
 ---
-import { render } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Phone from '../../components/Phone.astro';
-import { getWork, getPosts, readingMinutes } from '../../lib/site';
+import Device from '../../layouts/Device.astro';
+import View from '../../components/View.astro';
+import WorkDetail from '../../components/views/WorkDetail.astro';
+import { getWork } from '../../lib/site';
 
 export async function getStaticPaths() {
   const work = await getWork();
@@ -10,55 +10,22 @@ export async function getStaticPaths() {
 }
 const { entry } = Astro.props;
 const d = entry.data;
-const { Content } = await render(entry);
-const hasBody = (entry.body ?? '').trim().length > 0;
-const os = d.platformsShort.replace(/·/g, ',');
 const schema = [{
   '@type': 'SoftwareApplication',
   name: d.title,
   description: d.summary,
   applicationCategory: 'UtilitiesApplication',
-  operatingSystem: os,
+  operatingSystem: d.platformsShort.replace(/·/g, ','),
   url: new URL(`/work/${entry.id}/`, Astro.site).href,
   ...(d.screenshot ? { screenshot: d.screenshot } : {}),
   ...(d.website ? { sameAs: [d.website] } : {}),
   author: { '@id': 'https://ashutoshwahane.dev/#person' },
 }];
 const shareImage = d.image ? new URL(d.image, Astro.site).href : undefined;
-const stories = (await getPosts()).filter((p) => p.data.product?.id === entry.id);
+const description = `${d.tagline} ${d.summary.split('. ')[0].replace(/\.$/, '')}.`;
 ---
-<Base title={d.title} description={`${d.tagline} ${d.summary.split(". ")[0].replace(/\.$/, "")}.`} active="work" image={shareImage} schema={schema}>
-  <div class="wrap">
-    <div class="p-hero">
-      <div>
-        <div class="crumb"><a href="/work/">WORK</a> / {String(d.order).padStart(2, '0')} / {d.title.toUpperCase()} {d.draft && <span class="draft-flag">DRAFT</span>}</div>
-        <h1>{d.title}</h1>
-        <p class="tagline">{d.tagline}</p>
-        <p class="lede">{d.summary}</p>
-        <div class="ctas">
-          {d.primaryCta && <a class="btn" href={d.primaryCta.href}>{d.primaryCta.label.toUpperCase()}</a>}
-          {d.secondaryCta && <a class="link" href={d.secondaryCta.href}>{d.secondaryCta.label.toUpperCase()}</a>}
-          {stories[0] && <a class="link" href={`/blog/${stories[0].id}/`}>READ THE STORY →</a>}
-        </div>
-      </div>
-      <div class={`stage theme-${d.theme}`}><Phone src={d.screenshot} alt={d.screenshotAlt} /></div>
-    </div>
-    {d.facts.length > 0 && (
-      <dl class="facts">{d.facts.map((f) => <div><dt>{f.label.toUpperCase()}</dt><dd>{f.value}</dd></div>)}</dl>
-    )}
-    {d.features.length > 0 && (
-      <div class="p-section"><h2>WHAT IT DOES</h2>
-        <div class="features">{d.features.map((f) => <div><h3>{f.title}</h3><p>{f.text}</p></div>)}</div>
-      </div>
-    )}
-    {hasBody && (
-      <div class="p-section"><h2>NOTES</h2><div class="p-note" style="font-size:15px;line-height:1.75;color:var(--mist);margin:0"><Content /></div></div>
-    )}
-    {stories.map((s) => (
-      <a class="story-link" href={`/blog/${s.id}/`}>
-        <div><span class="k">PRODUCT STORY · {readingMinutes(s)} MIN READ {s.data.draft && '· DRAFT'}</span><h3>{s.data.title}</h3></div>
-        <span class="btn">READ →</span>
-      </a>
-    ))}
-  </div>
-</Base>
+<Device title={d.title} description={description} section="builds" image={shareImage} schema={schema}>
+  <View path={`/work/${entry.id}/`} title={d.title} back={{ href: '/', label: 'Latest builds' }} top>
+    <WorkDetail entry={entry} />
+  </View>
+</Device>

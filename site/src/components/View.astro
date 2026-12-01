@@ -1,0 +1,14 @@
+---
+// One screen in the right pane's navigation stack. `back` is where the back button goes
+// without JavaScript; the drill-in script rewrites its label to the view actually underneath.
+interface Props { path: string; title: string; back: { href: string; label: string }; top?: boolean; docTitle?: string }
+const { path, title, back, top = false, docTitle } = Astro.props;
+const label = back.label.length > 18 ? 'Back' : back.label;
+---
+<div class={top ? 'view top' : 'view'} data-path={path} data-title={title} data-doc-title={docTitle ?? `${title} · Ashutosh Wahane`} role="region" aria-label={title}>
+  <div class="navbar">
+    <a class="nb-back" href={back.href} aria-label={`Back to ${back.label}`}><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg><span>{label}</span></a>
+    <div class="nb-title" aria-hidden="true">{title}</div>
+  </div>
+  <div class="scroll" data-scroll><slot /></div>
+</div>

@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { SHOTS, shortCta } from '../../lib/home';
+import { getPosts } from '../../lib/site';
+interface Props { entry: CollectionEntry<'work'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const shot = SHOTS[entry.id] ?? (d.screenshot ? { src: d.screenshot, w: 240, h: 520, tint: '#3D7BF0' } : undefined);
+const ext = (href: string) => /^https?:/.test(href) && !href.startsWith('https://ashutoshwahane.dev/');
+const ctas = [d.primaryCta, d.secondaryCta].filter((c) => c && !c.href.startsWith('/')) as { label: string; href: string }[];
+const stories = (await getPosts()).filter((p) => p.data.product?.id === entry.id);
+const isDialback = entry.id === 'dialback';
+const footnote = (entry.body ?? '').trim();
+---
+<h2 tabindex="-1">{d.title}</h2>
+<div class="card app-head">
+  {shot && <div class="well" style={`--tint:${shot.tint}`}><img src={shot.src} width={shot.w} height={shot.h} alt={d.screenshotAlt ?? ''} decoding="async"></div>}
+  <div class="txt">
+    <p class="tagline">{d.tagline}</p>
+    <p class="summary">{d.summary}</p>
+    {ctas.length > 0 && <div class="ctas">{ctas.map((c, i) => <a class={i === 0 ? 'cta p' : 'cta'} href={c.href} {...(ext(c.href) ? { target: '_blank', rel: 'noopener' } : {})}>{shortCta(c.label)}</a>)}</div>}
+  </div>
+</div>
+{d.facts.length > 0 && <>
+  <p class="sec">Details</p>
+  <div class="card group">{d.facts.map((f) => <div class="kv">{f.label}<span class="v">{f.value}</span></div>)}</div>
+</>}
+{d.features.length > 0 && <>
+  <p class="sec">What it does</p>
+  <div class="card group">{d.features.map((f) => <div class="feat"><b>{f.title}</b><span>{f.text}</span></div>)}</div>
+</>}
+{isDialback && <>
+  <p class="sec">Help</p>
+  <div class="card group">
+    <a class="row" href="/dialback/support/" data-push><span class="chip" style="background:#3B7BE0"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></span>Support<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a class="row" href="/dialback/privacy/" data-push><span class="chip" style="background:#5E5CE6"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span>Privacy policy<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+  </div>
+</>}
+{(stories.length > 0 || d.website) && <>
+  <p class="sec">More</p>
+  <div class="card group">
+    {stories.map((s) => <a class="row" href={`/blog/${s.id}/`} data-push><span class="chip" style="background:#C2663A"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></span>{s.data.title}<svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>)}
+    {d.website && <a class="row" href={d.website} {...(ext(d.website) ? { target: '_blank', rel: 'noopener' } : {})}><span class="chip" style={`background:${shot?.tint ?? '#3B7BE0'}`}><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span>{d.title} website<span class="ext">↗</span></a>}
+  </div>
+</>}
+{footnote && <p class="foot">{footnote}</p>}

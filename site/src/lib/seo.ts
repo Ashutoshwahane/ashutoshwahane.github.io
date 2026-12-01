@@ -9,13 +9,19 @@ export const person = {
   '@id': 'https://ashutoshwahane.dev/#person',
   name: 'Ashutosh Wahane',
   url: 'https://ashutoshwahane.dev/',
-  image: 'https://ashutoshwahane.dev/assets/img/profile.jpg',
-  jobTitle: 'Software developer',
+  image: 'https://ashutoshwahane.dev/home/portrait.webp',
+  jobTitle: 'Solo Dev',
+  worksFor: { '@type': 'Organization', name: 'buildbyashu' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
   knowsAbout: ['Android', 'Kotlin', 'Kotlin Multiplatform', 'iOS', 'SwiftUI'],
   sameAs: [
     'https://github.com/Ashutoshwahane',
     'https://www.linkedin.com/in/ashutoshwahane/',
-    'https://www.instagram.com/ashutoshwahane/',
+    'https://x.com/buildbyashu',
+    'https://www.instagram.com/buildbyashu/',
+    'https://www.youtube.com/@BuildbyAshu',
+    'https://apps.apple.com/in/developer/ashutosh-wahane/id6811555473',
+    'https://play.google.com/store/apps/developer?id=CypherNerd404+Developer',
   ],
 };
 

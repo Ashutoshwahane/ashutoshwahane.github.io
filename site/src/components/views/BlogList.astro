@@ -1,0 +1,9 @@
+---
+import { getPosts, formatDate, CATEGORIES } from '../../lib/site';
+const posts = await getPosts();
+---
+<h2 tabindex="-1">All posts</h2>
+{posts.length ? (
+  <div class="card group">{posts.map((p) => <a class="post" href={`/blog/${p.id}/`} data-push><b>{p.data.title}</b><span>{CATEGORIES[p.data.category]} · {formatDate(p.data.date)}</span></a>)}</div>
+) : <p class="foot">Nothing published yet.</p>}
+<p class="foot">Also as an <a href="/blog/rss.xml">RSS feed</a>.</p>

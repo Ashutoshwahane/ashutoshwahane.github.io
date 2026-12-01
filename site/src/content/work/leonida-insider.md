@@ -5,18 +5,18 @@ summary: An independent companion app for following GTA VI news. Sourced editori
 order: 2
 featured: true
 status: live
-statusLabel: Live on Google Play
-platformsShort: Android · iOS
+statusLabel: Live on the App Store and Google Play
+platformsShort: iOS · Android
 theme: night
 icon: https://leonida.ashutoshwahane.dev/assets/app-icon.png
 screenshot: https://leonida.ashutoshwahane.dev/assets/home-iphone.png
 screenshotAlt: Leonida Insider home screen on iPhone
 website: https://leonida.ashutoshwahane.dev/
-primaryCta: { label: "Get it on Google Play ↗", href: "https://play.google.com/store/apps/details?id=com.cybernerd404.gta6insider" }
-secondaryCta: { label: "Visit the Leonida site ↗", href: "https://leonida.ashutoshwahane.dev/" }
+primaryCta: { label: "Get it on the App Store ↗", href: "https://apps.apple.com/in/app/leonida-insider/id6811555471" }
+secondaryCta: { label: "Get it on Google Play ↗", href: "https://play.google.com/store/apps/details?id=com.cybernerd404.gta6insider" }
 facts:
-  - { label: Status, value: "Live on Google Play\niOS in App Store review" }
-  - { label: Platforms, value: "Android\niOS coming soon" }
+  - { label: Status, value: "Live on the App Store\nLive on Google Play" }
+  - { label: Platforms, value: "iOS\nAndroid" }
   - { label: Pricing, value: "Free to download" }
   - { label: My role, value: "Design, build, ship\nSolo" }
 features:

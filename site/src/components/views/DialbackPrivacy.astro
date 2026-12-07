@@ -40,7 +40,7 @@ const rows = [
         <p>Numbers you type are only passed to your phone’s own dialer app when you press Call. DialBack does not store or send them, and never places calls itself.</p>
 
         <h3 id="settings">Settings on your device</h3>
-        <p>Your theme, LCD colour, key sounds, haptics, onboarding state and purchase/unlock cache are stored on the device only. Android backup is turned off for this app, so these are not copied to your Google account. Uninstalling removes them.</p>
+        <p>Your theme, LCD colour, key sounds, haptics, onboarding state, purchase/unlock cache and an on/off setting from the age check are stored on the device only. Android backup is turned off for this app, so these are not copied to your Google account. Uninstalling removes them.</p>
 
         <h3 id="themes">Themes</h3>
         <p>New themes are downloaded from GitHub, which hosts them. Like any web request, GitHub receives your IP address; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>. Theme files contain only design data.</p>
@@ -49,11 +49,16 @@ const rows = [
         <p>DialBack Pro is a one-time in-app purchase through Google Play Billing. Google processes the payment; I never see your card or payment details. The app checks your purchases on the device to unlock Pro and to restore it after a reinstall. <a href="https://policies.google.com/privacy">Google’s privacy policy</a> applies.</p>
 
         <h3 id="analytics">Analytics</h3>
-        <p>Google Analytics for Firebase collects app usage data such as app opens, installs, sessions, device model, OS version, country or approximate region from your IP address, an app-instance ID and in-app events (for example, when a theme is unlocked with an ad). I use it only to understand how the app is used and to improve it. See <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>.</p>
+        <p>Google Analytics for Firebase collects app usage data such as app opens, installs, sessions, device model, OS version, country or approximate region from your IP address, an app-instance ID and in-app events (for example, when a theme is unlocked with an ad). I use it only to understand how the app is used and to improve it. See <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>. Analytics stays off until the first <a href="#age">age check</a> has finished, and stays off where that check does not allow it.</p>
 
         <h3 id="ads">Ads</h3>
         <p>Google AdMob shows a rewarded ad <strong>only</strong> when you choose “Watch ad to unlock” for a theme. There are no banner or pop-up ads, and no ads on the home screen.</p>
-        <p>AdMob may use the advertising ID, IP address and device information to serve and measure ads, and shows personalised ads only where you consent. Users in the EEA, UK and Switzerland see Google’s consent form before any ad, and can change their choice later from “Ad privacy choices” in the theme gallery. You can reset or delete your advertising ID in Android settings.</p>
+        <p>AdMob may use the advertising ID, IP address and device information to serve and measure ads, and shows personalised ads only where you consent. Users in the EEA, UK and Switzerland see Google’s consent form before any ad, and can change their choice later from “Ad privacy choices” in the theme gallery. You can reset or delete your advertising ID in Android settings. No ads are requested where the <a href="#age">age check</a> does not allow it.</p>
+
+        <h3 id="age">Age signals</h3>
+        <p>In some places, such as California and Brazil, the law requires apps to ask the app store for the user’s age range. There, DialBack asks Google Play for it when the app starts, and checks again from time to time. Elsewhere DialBack does not ask.</p>
+        <p>DialBack uses the answer for one thing: to decide whether analytics and ads may run. If Google Play says you are under 18, or does not give an age where it is required (including when the request fails), DialBack turns Google Analytics for Firebase off and shows no ads. They also stay off while Google Play has never been able to say whether the requirement applies to you; if it cannot say on a later check, DialBack keeps its last on/off setting. When ads are off, themes that normally need an ad are free. The launcher works the same.</p>
+        <p>DialBack does not store your age or age range. It keeps only an on/off setting on your device. The age information is not sent to me, to analytics, to AdMob or to anyone else, and is not used for advertising, marketing or profiling.</p>
 
         <h3 id="sharing">Sharing</h3>
         <p>I do not sell personal data. Data is shared only with the Google services above (Google Play, Firebase and AdMob), acting as service providers.</p>

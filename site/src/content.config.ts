@@ -20,6 +20,8 @@ const work = defineCollection({
     screenshot: z.string().optional(),
     screenshotAlt: z.string().optional(),
     image: z.string().optional(),
+    // store listing frames, shown as a swipeable strip on the app page
+    shots: z.array(z.object({ src: z.string(), alt: z.string(), w: z.number(), h: z.number() })).default([]),
     website: z.string().url().optional(),
     primaryCta: z.object({ label: z.string(), href: z.string() }).optional(),
     secondaryCta: z.object({ label: z.string(), href: z.string() }).optional(),

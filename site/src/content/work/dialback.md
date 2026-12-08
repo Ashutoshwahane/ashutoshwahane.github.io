@@ -14,6 +14,13 @@ screenshotAlt: DialBack home screen on an Android phone
 image: /dialback/feature-graphic.png
 primaryCta: { label: "Get it on Google Play ↗", href: "https://play.google.com/store/apps/details?id=dev.ashutoshwahane.dialback" }
 secondaryCta: { label: "Support", href: "/dialback/support/" }
+shots:
+  - { src: "/shots/dialback/1.webp", w: 600, h: 1067, alt: "DialBack store screenshot 1" }
+  - { src: "/shots/dialback/2.webp", w: 600, h: 1067, alt: "DialBack store screenshot 2" }
+  - { src: "/shots/dialback/3.webp", w: 600, h: 1067, alt: "DialBack store screenshot 3" }
+  - { src: "/shots/dialback/4.webp", w: 600, h: 1067, alt: "DialBack store screenshot 4" }
+  - { src: "/shots/dialback/5.webp", w: 600, h: 1067, alt: "DialBack store screenshot 5" }
+  - { src: "/shots/dialback/6.webp", w: 600, h: 1067, alt: "DialBack store screenshot 6" }
 facts:
   - { label: Status, value: "Live on Google Play" }
   - { label: Platforms, value: "Android 8.0+" }
@@ -24,7 +31,7 @@ apps:
   platformLabel: Android
   line: Turns your Android home screen into a classic keypad phone, with rubber-key haptics.
   icon: /apps/dialback-icon.png
-  shot: /apps/dialback-shot.jpg
+  shot: /home/dialback.webp
   links:
     - { label: "Get it on Google Play ↗", store: Google Play, href: "https://play.google.com/store/apps/details?id=dev.ashutoshwahane.dialback&referrer=utm_source%3Dinstagram%26utm_medium%3Dbio" }
 features:

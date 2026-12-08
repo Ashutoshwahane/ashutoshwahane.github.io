@@ -6,6 +6,6 @@ const work = await getWork();
 <h2 tabindex="-1">Work</h2>
 <div class="card group">
   {work.map((w) => { const s = SHOTS[w.id]; return (
-    <a class="list-row" href={`/work/${w.id}/`} data-push><span class="thumb" style={`--tint:${s?.tint ?? '#3B7BE0'}`}>{s && <img src={s.src} width={s.w} height={s.h} alt="" loading="lazy" decoding="async">}</span><span><b>{w.data.title}</b><small>{w.data.platformsShort}</small></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
+    <a class="list-row" href={`/work/${w.id}/`} data-push><span class="thumb" style={`--tint:${s?.tint ?? '#3B7BE0'}`}>{s && <img src={s.src} width={s.w} height={s.h} alt="" loading="lazy" decoding="async">}</span><span><b>{w.data.title}</b><small>{w.data.platformsShort}{w.data.status !== 'live' && ` · ${w.data.statusLabel}`}</small></span><svg class="i chev" aria-hidden="true"><use href="#i-chev"/></svg></a>
   ); })}
 </div>

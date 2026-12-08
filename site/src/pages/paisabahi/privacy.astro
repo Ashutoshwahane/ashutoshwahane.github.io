@@ -1,0 +1,9 @@
+---
+// App Store Connect and Play Console link to this URL: it must stay reachable and readable without JavaScript.
+import Device from '../../layouts/Device.astro';
+import View from '../../components/View.astro';
+import PaisabahiPrivacy from '../../components/views/PaisabahiPrivacy.astro';
+---
+<Device title="Paisabahi privacy policy" description="How Paisabahi, a personal cash book for iPhone and Android, handles your data: what it collects, who processes it and your choices." section="builds">
+  <View path="/paisabahi/privacy/" title="Privacy policy" back={{ href: '/', label: 'Latest builds' }} docTitle="Paisabahi privacy policy · Ashutosh Wahane" top><PaisabahiPrivacy /></View>
+</Device>

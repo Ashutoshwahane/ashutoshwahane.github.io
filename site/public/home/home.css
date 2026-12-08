@@ -63,7 +63,10 @@ p{text-wrap:pretty}
 
 /* the live inner display, shown only when fully open */
 .real{position:absolute;left:13px;top:13px;width:951px;height:669px;border-radius:53px;overflow:hidden;transform:translateZ(3px);visibility:hidden}
-.device[data-rest=open] .real{visibility:visible}
+/* once open, the screen sits on the flat plane and the flap just behind it: with a 3D-lifted screen
+   Chrome sends the wheel to the page instead of the pane under the pointer */
+.device[data-rest=open] .real{visibility:visible;transform:none}
+.device[data-rest=open] .flap{transform:translateZ(-4px)!important}
 
 /* ---------- outer screen UI (466 x 669) ---------- */
 .outer{position:absolute;inset:0;display:grid;grid-template-columns:1fr 72px}
@@ -131,7 +134,7 @@ p{text-wrap:pretty}
 .hero h3{font:700 22px/28px var(--ui);margin:0}
 .hero p{font-size:17px;line-height:24px;margin-top:4px}
 .hero .meta{margin-top:auto}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.trio{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .about-card{display:grid;grid-template-columns:132px 1fr;gap:20px;padding:18px;margin-bottom:12px}
 .photo{aspect-ratio:4/5;border-radius:16px;background:color-mix(in oklab,var(--a) 14%,var(--c));display:grid;place-items:center;font:400 13px/18px var(--ui);color:var(--mute);text-align:center}
 .about-card p{margin:0 0 10px;font:400 17px/24px var(--ui);max-width:42ch}
@@ -324,3 +327,16 @@ noscript p{position:relative;z-index:2;text-align:center;margin:16px;color:var(-
    blur never showed; the fold copies drop it too. */
 .orb,.pill{-webkit-backdrop-filter:none;backdrop-filter:none}
 .clone *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* store screenshot strip on app pages */
+.soon{align-self:flex-start;margin:0 0 8px;padding:2px 10px;border-radius:99px;background:color-mix(in oklab,var(--a) 20%,transparent);color:var(--a);font:500 12px/18px var(--mono)}
+.gallery-head{display:flex;align-items:flex-end;justify-content:space-between}
+.gallery-nav{display:flex;gap:6px;margin:0 4px 6px}
+.gallery-nav button{width:30px;height:30px;border:0;border-radius:50%;background:var(--c);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.gallery-nav svg{width:7px;height:12px;stroke-width:2.4}
+.gallery-nav .back{transform:scaleX(-1)}
+.shots{display:flex;gap:10px;padding:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:12px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots img{flex:none;display:block;height:340px;width:auto;border-radius:14px;scroll-snap-align:start}
+.shots img.wide{height:auto;width:min(100%,440px);align-self:center}
+@media (hover:none){.gallery-nav{display:none}}

@@ -1,8 +1,8 @@
 export const DIALBACK = {
-  name: 'Dialback',
+  name: 'DialBack',
   pkg: 'dev.ashutoshwahane.dialback',
-  email: 'ashutoshwahane404@gmail.com',
+  email: 'ashutechtube@gmail.com',
   developer: 'Ashutosh Wahane',
   playDeveloper: 'CypherNerd404 Developer',
-  updated: new Date('2026-11-09'),
+  updated: new Date('2026-12-07'),
 };

@@ -329,6 +329,13 @@
   const warm = e => { const a = pushable(e); if (a) load(norm(a.href)).catch(() => {}); };
   ['pointerover','focusin','touchstart'].forEach(t => document.addEventListener(t, warm, {passive:true}));
 
+  /* screenshot strip arrows (mouse users; touch just swipes) */
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-shots]'); if (!b) return;
+    const s = b.closest('.gallery').querySelector('.shots');
+    s.scrollBy({left: b.dataset.shots * s.clientWidth * .8, behavior: reduced() ? 'auto' : 'smooth'});
+  });
+
   /* sidebar: switching section clears the stack, as in Settings */
   function selectSection(id){
     section = id;

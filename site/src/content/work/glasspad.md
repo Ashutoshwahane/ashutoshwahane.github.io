@@ -14,6 +14,16 @@ screenshotAlt: GlassPad launcher on iPhone
 website: https://ashutoshwahane.dev/glasspad-site/
 primaryCta: { label: "Get it on the App Store ↗", href: "https://apps.apple.com/app/id6826582384" }
 secondaryCta: { label: "Download for Mac ↓", href: "https://ashutoshwahane.dev/glasspad-site/#download" }
+shots:
+  - { src: "/shots/glasspad/1.webp", w: 598, h: 1300, alt: "GlassPad iPhone store screenshot 1" }
+  - { src: "/shots/glasspad/2.webp", w: 598, h: 1300, alt: "GlassPad iPhone store screenshot 2" }
+  - { src: "/shots/glasspad/3.webp", w: 598, h: 1300, alt: "GlassPad iPhone store screenshot 3" }
+  - { src: "/shots/glasspad/4.webp", w: 598, h: 1300, alt: "GlassPad iPhone store screenshot 4" }
+  - { src: "/shots/glasspad/5.webp", w: 598, h: 1300, alt: "GlassPad iPhone store screenshot 5" }
+  - { src: "/shots/glasspad/6.webp", w: 900, h: 1200, alt: "GlassPad iPad store screenshot 1" }
+  - { src: "/shots/glasspad/7.webp", w: 900, h: 1200, alt: "GlassPad iPad store screenshot 2" }
+  - { src: "/shots/glasspad/8.webp", w: 900, h: 1200, alt: "GlassPad iPad store screenshot 3" }
+  - { src: "/shots/glasspad/9.webp", w: 900, h: 1200, alt: "GlassPad iPad store screenshot 4" }
 facts:
   - { label: Status, value: "Live on the App Store\nMac app live" }
   - { label: Platforms, value: "macOS 14+\niOS / iPadOS 17+" }
@@ -24,7 +34,7 @@ apps:
   platformLabel: iPhone · iPad · Mac
   line: Use your iPhone or iPad as a trackpad, keyboard and launcher for your Mac.
   icon: /apps/glasspad-icon.png
-  shot: /apps/glasspad-shot.jpg
+  shot: /home/glasspad.webp
   links:
     - { label: "Get it on the App Store ↗", store: App Store, href: "https://apps.apple.com/app/id6826582384?ct=instagram-bio" }
     - { label: "Free Mac app ↓", ghost: true, href: "https://ashutoshwahane.dev/glasspad-site/?utm_source=instagram&utm_medium=bio#download" }

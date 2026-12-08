@@ -16,11 +16,16 @@ const footnote = (entry.body ?? '').trim();
 <div class="card app-head">
   {shot && <div class="well" style={`--tint:${shot.tint}`}><img src={shot.src} width={shot.w} height={shot.h} alt={d.screenshotAlt ?? ''} decoding="async"></div>}
   <div class="txt">
+    {d.status !== 'live' && <p class="soon">{d.statusLabel}</p>}
     <p class="tagline">{d.tagline}</p>
     <p class="summary">{d.summary}</p>
     {ctas.length > 0 && <div class="ctas">{ctas.map((c, i) => <a class={i === 0 ? 'cta p' : 'cta'} href={c.href} {...(ext(c.href) ? { target: '_blank', rel: 'noopener' } : {})}>{shortCta(c.label)}</a>)}</div>}
   </div>
 </div>
+{d.shots.length > 0 && <div class="gallery">
+  <div class="gallery-head"><p class="sec">Screenshots</p><div class="gallery-nav"><button type="button" data-shots="-1" aria-label="Previous screenshots"><svg class="i back" aria-hidden="true"><use href="#i-chev"/></svg></button><button type="button" data-shots="1" aria-label="Next screenshots"><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button></div></div>
+  <div class="card shots" tabindex="0" role="group" aria-label={`${d.title} screenshots`}>{d.shots.map((s) => <img src={s.src} width={s.w} height={s.h} alt={s.alt} class={s.w > s.h ? 'wide' : undefined} loading="lazy" decoding="async">)}</div>
+</div>}
 {d.facts.length > 0 && <>
   <p class="sec">Details</p>
   <div class="card group">{d.facts.map((f) => <div class="kv">{f.label}<span class="v">{f.value}</span></div>)}</div>

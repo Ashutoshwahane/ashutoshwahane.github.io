@@ -1,19 +1,16 @@
 ---
 // /apps: the link-in-bio page for Instagram (@buildbyashu).
 // Approved design: vault Startups/Marketing/Design/2026-11-22 Apps Link Page Preview v2.html
-import '../styles/site.css';
 import { SITE } from '../lib/seo';
-import { getApps, SHOW_FIRST } from '../lib/apps';
+import { getApps } from '../lib/apps';
 
 const { featured, rest } = await getApps();
 const title = 'Apps by Ashutosh Wahane';
 const description = 'Small apps that each fix one annoying thing: ' +
   [featured, ...rest].filter(Boolean).map((a) => `${a!.data.title} (${a!.data.apps!.platformLabel})`).join(', ') + '.';
 const canonical = new URL('/apps/', Astro.site);
-const FILTERS = [['iphone', 'iPhone'], ['android', 'Android'], ['mac', 'Mac']] as const;
-const counts = FILTERS.map(([k, l]) => [k, l, rest.filter((a) => a.data.apps!.platforms.includes(k)).length] as const).filter(([, , n]) => n > 0);
-const showChips = rest.length >= 4;
-const collapse = rest.length > SHOW_FIRST + 2;
+const TINT = { glass: '#3D7BF0', night: '#D9417A', sand: '#1F9BE0' } as const;
+const all = [featured, ...rest].filter(Boolean) as NonNullable<typeof featured>[];
 ---
 <!doctype html>
 <html lang="en">
@@ -31,182 +28,99 @@ const collapse = rest.length > SHOW_FIRST + 2;
   <meta property="og:site_name" content={SITE.name}>
   <meta property="og:image" content={SITE.defaultImage}>
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Space+Grotesk:wght@400;500;600&display=swap">
-</head>
-<body class="apps-page">
-<main class="ap">
-  <div class="ap-top">
-    <a class="brand" href="/">AW<sup>®</sup></a>
-    <a href="https://www.instagram.com/buildbyashu/">@buildbyashu ↗</a>
-  </div>
-
-  <section class="ap-intro">
-    <h1>Apps I build, <em>one fix each</em></h1>
-    <p>I'm Ashutosh. Tap the one from the reel you just watched.</p>
-  </section>
-
-  {featured && (
-    <article class="ap-feat" aria-label="Featured app">
-      <div class="txt">
-        <span class="flag"><i></i>This week's reels</span>
-        <div class="name">
-          {(featured.data.apps!.icon ?? featured.data.icon) && <img src={featured.data.apps!.icon ?? featured.data.icon} alt="" width="40" height="40">}
-          <h2>{featured.data.title}</h2>
-        </div>
-        <span class="plat">{featured.data.apps!.platformLabel}</span>
-        <p class="tag">{featured.data.tagline}</p>
-      </div>
-      <div class={`shot theme-${featured.data.theme}`}>
-        <div class="ap-phone">
-          {(featured.data.apps!.shot ?? featured.data.screenshot)
-            ? <img src={featured.data.apps!.shot ?? featured.data.screenshot} alt={featured.data.screenshotAlt ?? `${featured.data.title} screenshot`}>
-            : <div class="mock">{Array.from({ length: 9 }, () => <i />)}</div>}
-        </div>
-      </div>
-      <div class="ctas">
-        {featured.data.apps!.links.map((l) => <a class:list={['ap-btn', { ghost: l.ghost }]} href={l.href}>{l.label}</a>)}
-      </div>
-    </article>
-  )}
-
-  {rest.length > 0 && (
-    <section aria-labelledby="all-h">
-      <div class="ap-grid-head"><b id="all-h">More apps</b><span>{rest.length} {rest.length === 1 ? 'app' : 'apps'}</span></div>
-      {showChips && (
-        <div class="ap-chips" role="group" aria-label="Filter by device">
-          <button type="button" data-f="all" aria-pressed="true">All<span>{rest.length}</span></button>
-          {counts.map(([k, l, n]) => <button type="button" data-f={k} aria-pressed="false">{l}<span>{n}</span></button>)}
-        </div>
-      )}
-      <div class:list={['ap-grid', { solo: rest.length === 1 }]} id="ap-grid">
-        {rest.map((a) => {
-          const app = a.data.apps!;
-          return (
-            <a class="ap-tile" href={app.links[0].href} data-p={app.platforms.join(' ')}>
-              <div class={`vis theme-${a.data.theme}`}>
-                <div class="ap-phone">
-                  {(app.shot ?? a.data.screenshot)
-                    ? <img src={app.shot ?? a.data.screenshot} alt={a.data.screenshotAlt ?? `${a.data.title} screenshot`} loading="lazy">
-                    : <div class="mock">{Array.from({ length: 9 }, () => <i />)}</div>}
-                </div>
-              </div>
-              <div class="bd">
-                <div class="row">
-                  {(app.icon ?? a.data.icon) ? <img src={app.icon ?? a.data.icon} alt="" width="26" height="26" loading="lazy"> : <span class={`ic theme-${a.data.theme}`} />}
-                  <h3>{a.data.title}</h3>
-                </div>
-                <span class="plat">{app.platformLabel}</span>
-                <p>{app.line}</p>
-                <span class="get">{app.links[0].store ?? 'Open'} ↗</span>
-              </div>
-            </a>
-          );
-        })}
-        <p class="ap-empty" hidden>No apps for this device yet.</p>
-      </div>
-      {collapse && <button type="button" class="ap-more" id="ap-more" hidden></button>}
-    </section>
-  )}
-
-  <footer class="ap-foot">
-    <a href="/">ashutoshwahane.dev</a>
-    <a href="/work/">All my work</a>
-    <a href="/dialback/privacy/">Dialback privacy</a>
-  </footer>
-</main>
-
-<script define:vars={{ SHOW_FIRST, collapse }}>
-  // Without JS every tile shows. With JS: device filter chips and "Show all".
-  const tiles = [...document.querySelectorAll('.ap-tile')];
-  const empty = document.querySelector('.ap-empty');
-  const more = document.getElementById('ap-more');
-  let filter = 'all', expanded = false;
-  function apply() {
-    const match = tiles.filter((t) => filter === 'all' || t.dataset.p.split(' ').includes(filter));
-    const cut = collapse && !expanded && match.length > SHOW_FIRST + 2 ? SHOW_FIRST : match.length;
-    tiles.forEach((t) => { t.hidden = true; });
-    match.slice(0, cut).forEach((t) => { t.hidden = false; });
-    if (empty) empty.hidden = match.length > 0;
-    if (more) { more.hidden = cut === match.length; more.textContent = `Show all ${match.length} apps`; }
+  <meta name="theme-color" content="#141417">
+  <link rel="preload" href="/home/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style is:global>
+  @font-face{font-family:"Inter";font-weight:400 700;font-display:swap;src:url(/home/inter-latin.woff2) format("woff2")}
+  @font-face{font-family:"JetBrains Mono";font-weight:400 500;font-display:swap;src:url(/home/jetbrains-mono-latin.woff2) format("woff2")}
+  :root{--p:#141417;--c:#292A30;--s:#1F1F24;--ink:#ECECEF;--mute:#A2A3AB;--a:#FD8F3F;--on-a:#141417;--a2:#FF8170;--ok:#5BD08A;--line:rgba(236,236,239,.1);
+    --ui:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--p);color:var(--ink);font:400 17px/22px var(--ui);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--a);outline-offset:2px;border-radius:10px}
+  .mono{font-family:var(--mono);letter-spacing:0}
+  .stage{min-height:100svh;display:grid;place-items:center;padding:0}
+  .phone{width:100%;height:100svh;background:var(--s)}
+  .screen{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:max(16px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  @media (min-width:600px){
+    .stage{padding:28px;background:radial-gradient(circle at 50% 0,#22232a,var(--p) 70%)}
+    .phone{width:404px;height:min(844px,calc(100svh - 56px));border-radius:54px;background:#0B0B0C;padding:8px;box-shadow:inset 0 0 0 1px #0c0c0d,inset 0 0 0 5px #343438,0 40px 80px -20px rgba(0,0,0,.7)}
+    .screen{border-radius:46px;background:var(--s);padding:26px 16px 28px}
   }
-  document.querySelector('.ap-chips')?.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    filter = b.dataset.f; expanded = false;
-    document.querySelectorAll('.ap-chips button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    apply();
-  });
-  more?.addEventListener('click', () => { expanded = true; apply(); });
-  apply();
-</script>
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+  .who{display:flex;align-items:center;gap:10px;min-width:0}
+  .who img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+  .who b{display:block;font:600 15px/18px var(--ui)}
+  .who small{display:block;font:400 13px/16px var(--ui);color:var(--mute)}
+  .ig{font:400 12px/16px var(--mono);color:var(--a2);white-space:nowrap}
+  h1{font:700 34px/38px var(--ui);letter-spacing:-.03em;margin:0}
+  .sub{margin:6px 0 18px;color:var(--mute);font-size:16px;line-height:22px}
+  .build{display:flex;flex-direction:column;background:var(--c);border-radius:22px;padding:12px;margin-bottom:12px}
+  .well{border-radius:14px;overflow:hidden;background:color-mix(in oklab,var(--tint) 22%,var(--c));display:flex;justify-content:center;align-items:flex-start;padding:16px 16px 0;height:170px}
+  .well img{width:104px;height:auto;border-radius:12px 12px 0 0;display:block;box-shadow:0 6px 18px -8px rgba(0,0,0,.5)}
+  .build.hero .well{height:210px}.build.hero .well img{width:128px}
+  .txt{padding:12px 4px 4px}
+  .head{display:flex;align-items:center;gap:10px}
+  .ico{width:28px;height:28px;border-radius:7px}
+  h2{font:600 20px/24px var(--ui);margin:0;letter-spacing:-.015em}
+  .hero h2{font-size:24px;line-height:28px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:8px 0 0;font-size:12px;line-height:16px;color:var(--mute)}
+  .st{padding:2px 8px;border-radius:99px;background:color-mix(in oklab,var(--a) 20%,transparent);color:var(--a)}
+  .st.live{background:color-mix(in oklab,var(--ok) 18%,transparent);color:var(--ok)}
+  .txt p{margin:8px 0 0;color:var(--mute);font-size:16px;line-height:22px}
+  .ctas{display:grid;gap:8px;margin-top:14px}
+  .btn{display:flex;justify-content:center;align-items:center;min-height:46px;border-radius:14px;background:var(--a);color:var(--on-a);font:600 15px/20px var(--ui);padding:0 14px;text-align:center}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(236,236,239,.22)}
+  .btn:active{opacity:.8}
+  .group{background:var(--c);border-radius:22px;margin-top:20px;overflow:hidden}
+  .group a{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 16px;position:relative}
+  .group a+a::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+  .group svg{fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="phone">
+    <div class="screen" data-scroll>
+      <header class="top">
+        <a class="who" href="/"><img src="/home/avatar.webp" width="40" height="40" alt=""><span><b>Ashutosh Wahane</b><small>Solo Dev · buildbyashu</small></span></a>
+        <a class="ig" href="https://www.instagram.com/buildbyashu/" rel="me noopener">@buildbyashu ↗</a>
+      </header>
+
+      <h1>Apps I build</h1>
+      <p class="sub">Each one fixes one annoying thing. Tap the one from the reel.</p>
+
+      {all.map((a, i) => {
+        const app = a.data.apps!;
+        const img = app.shot ?? a.data.screenshot;
+        const live = a.data.status === 'live';
+        return (
+          <article class:list={['build', { hero: i === 0 }]} style={`--tint:${TINT[a.data.theme]}`}>
+            <div class="well">{img && <img src={img} alt={a.data.screenshotAlt ?? `${a.data.title} screenshot`} width="240" height="520" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />}</div>
+            <div class="txt">
+              <div class="head">
+                {(app.icon ?? a.data.icon) && <img class="ico" src={app.icon ?? a.data.icon} alt="" width="28" height="28" />}
+                <h2>{a.data.title}</h2>
+              </div>
+              <div class="badges mono"><span class:list={['st', { live }]}>{live ? 'Live' : a.data.statusLabel}</span><span>{app.platformLabel}</span></div>
+              <p>{app.line}</p>
+              <div class="ctas">
+                {app.links.map((l, j) => <a class:list={['btn', { ghost: l.ghost || j > 0 }]} href={l.href}>{l.label}</a>)}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+
+      <div class="group">
+        <a href="/work/"><span>All my work</span><svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5"/></svg></a>
+        <a href="/"><span>ashutoshwahane.dev</span><svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5"/></svg></a>
+        <a href="/dialback/privacy/"><span>Dialback privacy</span><svg width="8" height="14" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</main>
 </body>
 </html>
-
-<style is:global>
-  .apps-page .ap{max-width:440px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 40px}
-  @media (min-width:760px){.apps-page .ap{max-width:720px}}
-  .ap-top{display:flex;justify-content:space-between;align-items:center;font:11px var(--f-mono);letter-spacing:.1em;color:var(--mist-dim);text-transform:uppercase;padding-bottom:16px;border-bottom:1px solid var(--teal-line)}
-  .ap-top a:hover{color:var(--amber)}
-  .ap-top .brand{color:var(--cream);text-transform:none}
-  .ap-intro{padding:20px 0 16px}
-  .ap-intro h1{font:400 30px/1.08 var(--f-display);letter-spacing:-.04em;margin:0 0 8px}
-  .ap-intro p{margin:0;font-size:14px;line-height:1.55;color:var(--mist)}
-
-  .ap-phone{border-radius:18px 18px 0 0;padding:5px 5px 0;background:#111;box-shadow:0 14px 34px #0008,inset 0 0 0 1px #ffffff22;overflow:hidden}
-  .ap-phone img,.ap-phone .mock{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:13px 13px 0 0}
-  .ap-phone .mock{background:linear-gradient(170deg,#1e2a33,#0d1419);padding:18% 10% 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8%;align-content:start}
-  .ap-phone .mock i{aspect-ratio:1;border-radius:22%;background:#ffffff1c}
-
-  .ap-feat{display:grid;grid-template-columns:1fr 132px;border:1px solid var(--teal-line);border-radius:10px;overflow:hidden;background:var(--teal-deep)}
-  .ap-feat .txt{padding:20px 16px 16px;display:grid;gap:8px;align-content:start}
-  .ap-feat .flag{font:11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:8px}
-  .ap-feat .flag i{width:6px;height:6px;border-radius:50%;background:currentColor}
-  .ap-feat .name{display:flex;align-items:center;gap:10px}
-  .ap-feat .name img{width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 1px #ffffff22}
-  .ap-feat h2{font:500 24px var(--f-display);letter-spacing:-.03em;margin:0}
-  .ap-feat .plat{font:11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist-dim)}
-  .ap-feat .tag{font:italic 15px/1.35 var(--f-serif);color:var(--lime);margin:0}
-  .ap-feat .shot{display:flex;align-items:flex-end;justify-content:center;padding:20px 16px 0}
-  .ap-feat .shot .ap-phone{width:100%;transform:translateY(8px)}
-  .ap-feat .ctas{grid-column:1/-1;display:grid;gap:8px;padding:0 16px 16px;margin-top:8px}
-  .ap-btn{display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;font:500 12px var(--f-mono);letter-spacing:.06em;padding:12px 16px;border-radius:4px;background:var(--cream);color:var(--teal)}
-  .ap-btn:hover{background:var(--lime)}
-  .ap-btn.ghost{background:transparent;color:var(--cream);border:1px solid #ffffff40;min-height:44px}
-
-  .ap-grid-head{display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 12px;font:11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mist-dim)}
-  .ap-grid-head b{font:500 18px var(--f-display);letter-spacing:-.02em;text-transform:none;color:var(--cream)}
-  .ap-chips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px 12px;scrollbar-width:none}
-  .ap-chips button{flex:none;font:11px var(--f-mono);letter-spacing:.06em;padding:8px 12px;border-radius:20px;border:1px solid #ffffff33;background:transparent;color:var(--mist);min-height:36px}
-  .ap-chips button[aria-pressed="true"]{background:var(--cream);color:var(--teal);border-color:var(--cream)}
-  .ap-chips button span{opacity:.6;margin-left:4px}
-  .ap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  @media (min-width:760px){.ap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .ap-tile{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--teal-line);border-radius:10px;overflow:hidden;background:var(--teal-deep);transition:border-color .2s}
-  .ap-tile[hidden],.ap-empty[hidden],.ap-more[hidden]{display:none}
-  .ap-tile:hover{border-color:#ffffff45}
-  .ap-tile .vis{aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center;padding:16px 18% 0;overflow:hidden}
-  .ap-tile .vis .ap-phone{width:100%;transform:translateY(10%);transition:transform .3s ease}
-  .ap-tile:hover .vis .ap-phone{transform:translateY(calc(10% - 4px))}
-  @media (prefers-reduced-motion:reduce){.ap-tile .vis .ap-phone{transition:none}.ap-tile:hover .vis .ap-phone{transform:translateY(10%)}}
-  .ap-tile .bd{padding:12px;display:grid;gap:4px;align-content:start}
-  .ap-tile .row{display:flex;align-items:center;gap:8px}
-  .ap-tile .row img,.ap-tile .row .ic{width:26px;height:26px;border-radius:7px;flex:none;box-shadow:0 0 0 1px #ffffff22}
-  .ap-tile h3{font:500 16px var(--f-display);letter-spacing:-.02em;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .ap-tile .plat{font:11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist-dim)}
-  .ap-tile p{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--mist);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .ap-tile .get{margin-top:4px;font:11px var(--f-mono);letter-spacing:.06em;color:var(--lime)}
-  .ap-grid.solo{grid-template-columns:1fr}
-  .ap-grid.solo .ap-tile{grid-template-columns:42% 1fr;grid-template-rows:none}
-  .ap-grid.solo .ap-tile .vis{aspect-ratio:auto;min-height:172px}
-  @media (min-width:760px){
-    .ap-feat{grid-template-columns:1fr 200px}
-    .ap-feat .ctas{display:flex;flex-wrap:wrap}
-    .ap-feat .ap-btn{flex:0 1 260px}
-    .ap-grid.solo .ap-tile{grid-template-columns:200px 1fr}
-  }
-  .ap-more{margin-top:12px;width:100%;min-height:44px;font:11px var(--f-mono);letter-spacing:.06em;border:1px dashed #ffffff40;border-radius:4px;background:transparent;color:var(--cream)}
-  .ap-empty{grid-column:1/-1;padding:24px;text-align:center;font-size:14px;color:var(--mist);border:1px dashed #ffffff33;border-radius:10px;margin:0}
-  .ap-foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--teal-line);display:flex;flex-wrap:wrap;gap:8px 16px;font:11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mist-dim)}
-  .ap-foot a:hover{color:var(--amber)}
-</style>
